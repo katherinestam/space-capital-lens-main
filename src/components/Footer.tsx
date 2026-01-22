@@ -122,7 +122,7 @@ export function Footer() {
             © {new Date().getFullYear()} SarynSpace. All rights reserved.
           </p>
           <p className="font-body text-xs text-foreground/40">
-            SFIS is a registered trademark of SarynSpace.
+            SFIS is a registered trademark of SarynSpaceT.
           </p>
         </div>
       </div>
