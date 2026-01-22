@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode - Pure white */
+    --background: 0 0% 100%;
+    --foreground: 220 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 12%;
+
+    --primary: 224 70% 11%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 220 30% 12%;
+
+    --muted: 220 10% 97%;
+    --muted-foreground: 220 15% 40%;
+
+    --accent: 220 15% 95%;
+    --accent-foreground: 224 70% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 90%;
+    --input: 220 10% 90%;
+    --ring: 224 70% 11%;
+
+    --divider: 220 10% 92%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 224 70% 7%;
+    --foreground: 220 15% 90%;
+
+    --card: 224 55% 12%;
+    --card-foreground: 220 15% 90%;
+
+    --popover: 224 55% 12%;
+    --popover-foreground: 220 15% 90%;
+
+    --primary: 220 20% 85%;
+    --primary-foreground: 224 70% 7%;
+
+    --secondary: 224 55% 15%;
+    --secondary-foreground: 220 15% 90%;
+
+    --muted: 220 30% 18%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 220 30% 22%;
+    --accent-foreground: 220 15% 90%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 25% 20%;
+    --input: 220 25% 20%;
+    --ring: 220 20% 70%;
+
+    --divider: 220 25% 18%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-body antialiased; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display; }
+}
+
+@layer components {
+  .noise-overlay { position: relative; }
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.015;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  .dark .noise-overlay::before { opacity: 0.03; }
+
+  .card-institutional {
+    @apply bg-card border border-border/50;
+    box-shadow: 0 1px 3px 0 hsl(var(--foreground) / 0.02);
+  }
+  .dark .card-institutional { box-shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.2); }
+
+  .connector-line { stroke: hsl(var(--border)); stroke-width: 1; fill: none; }
+  .dark .connector-line { stroke: hsl(var(--muted-foreground) / 0.3); }
+}
+
+@layer utilities {
+  .py-section { padding-top: 5rem; padding-bottom: 5rem; }
+  .py-section-lg { padding-top: 7rem; padding-bottom: 7rem; }
+}
