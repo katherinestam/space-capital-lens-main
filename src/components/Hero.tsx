@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { Button } from "./ui/button";
-import heroBg from "@/assets/hero-bg.jpg";
+const heroBg = "/hero.jpg";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -18,7 +18,7 @@ export function Hero() {
         ease: "power2.out",
       })
         .from(
-          ".hero-subtitle",
+          ".hero-subhead",
           {
             opacity: 0,
             y: 20,
@@ -56,16 +56,17 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center overflow-hidden bg-primary dark:bg-background"
+      className="relative min-h-screen flex items-center overflow-hidden bg-transparent"
     >
       {/* Background */}
       <div className="absolute inset-0">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60 dark:opacity-100"
+          className="hero-bg"
           style={{ backgroundImage: `url(${heroBg})` }}
+          aria-hidden
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/60 dark:from-background dark:via-background/90 dark:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/30 dark:from-background dark:via-transparent dark:to-background/50" />
+        {/* lightweight neutral overlay controlled by CSS variables (same image in both themes) */}
+        <div className="hero-overlay" aria-hidden />
       </div>
 
       {/* Content */}
@@ -73,36 +74,25 @@ export function Hero() {
         <div className="max-w-3xl">
           {/* Title */}
           <div className="mb-8">
-            <div className="overflow-hidden mb-1">
-              <h1 className="hero-line font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.1] text-primary-foreground dark:text-foreground">
+            <div className="overflow-hidden mb-2">
+              <h1 className="hero-line hero-heading hero-text-shadow text-primary-foreground dark:text-foreground">
                 Risk Intelligence
-              </h1>
-            </div>
-            <div className="overflow-hidden mb-1">
-              <h1 className="hero-line font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.1] text-primary-foreground dark:text-foreground">
+                <br />
                 for Space
-              </h1>
-            </div>
-            <div className="overflow-hidden mb-1">
-              <h1 className="hero-line font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.1] text-primary-foreground dark:text-foreground">
-                Infrastructure
-              </h1>
-            </div>
-            <div className="overflow-hidden">
-              <h1 className="hero-line font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.1] text-primary-foreground dark:text-foreground">
-                Capital
+                <br />
+                Infrastructure Capital
               </h1>
             </div>
           </div>
 
           {/* Subtitle */}
           <div className="space-y-4 mb-10">
-            <p className="hero-subtitle font-body text-lg md:text-xl text-primary-foreground/80 dark:text-foreground/70 leading-relaxed max-w-2xl">
+            <p className="hero-subhead font-body text-lg md:text-xl text-primary-foreground/80 dark:text-foreground/70 leading-relaxed max-w-2xl">
               Built for institutional investors, lenders, and insurers
               underwriting space assets.
             </p>
-            <p className="hero-subtitle font-body text-base md:text-lg text-primary-foreground/60 dark:text-foreground/60 leading-relaxed max-w-2xl">
-              SarynSpace delivers underwriting intelligence through SFIS — the
+            <p className="hero-subhead font-body text-base md:text-lg text-primary-foreground/60 dark:text-foreground/60 leading-relaxed max-w-2xl">
+              SarynSpace delivers underwriting intelligence through SFIS® — the
               Space Finance Intelligence System.
             </p>
           </div>

@@ -75,11 +75,42 @@ export function Platform() {
           </div>
           <div className="lg:col-span-7">
             <p className="font-body text-lg text-muted-foreground leading-relaxed mb-8">
-              SarynSpace delivers underwriting intelligence through SFIS — the
+              SarynSpace delivers underwriting intelligence through SFIS® — the
               Space Finance Intelligence System — enabling structured risk
               assessment, pricing discipline, and defensible capital allocation
               in space infrastructure markets.
             </p>
+            <div className="mt-6">
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <li>
+                  <h4 className="font-body text-sm uppercase text-foreground/50 tracking-wider mb-1">
+                    Intelligence
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Asset-level intelligence across regulatory, financial, and
+                    operational signals.
+                  </p>
+                </li>
+                <li>
+                  <h4 className="font-body text-sm uppercase text-foreground/50 tracking-wider mb-1">
+                    Risk
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Structured, quantitative risk assessment translating
+                    space-specific uncertainty into finance-grade metrics.
+                  </p>
+                </li>
+                <li>
+                  <h4 className="font-body text-sm uppercase text-foreground/50 tracking-wider mb-1">
+                    Allocation
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Forward-looking analysis supporting pricing, structuring,
+                    and capital allocation decisions.
+                  </p>
+                </li>
+              </ul>
+            </div>
             <div className="h-px w-16 bg-foreground/20" />
           </div>
         </div>

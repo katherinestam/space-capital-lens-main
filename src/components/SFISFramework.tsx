@@ -9,24 +9,19 @@ const layers = [
     id: "intelligence",
     label: "Intelligence Layer",
     description:
-      "Space-specific asset intelligence. The Intelligence Layer continuously aggregates and structures verified information on space infrastructure assets. It integrates data from public, licensed, and trusted third-party sources to produce standardized, auditable intelligence outputs used throughout the SFIS platform.",
-    outputs: [
-      "Asset- and company-level intelligence profiles",
-      "Continuous monitoring and event-driven alerts",
-      "Normalized data structured for financial risk analysis",
-    ],
+      "Asset-level intelligence across regulatory, financial, and operational signals.",
   },
   {
     id: "risk",
     label: "Risk Layer",
     description:
-      "Quantitative risk modeling and exposure assessment. The Risk Layer converts structured intelligence into standardized, finance-grade risk metrics suitable for institutional decision-making.",
+      "Structured, quantitative risk assessment translating space-specific uncertainty into finance-grade metrics.",
   },
   {
     id: "allocation",
     label: "Allocation Layer",
     description:
-      "Portfolio-level optimization and pricing discipline. The Allocation Layer translates risk and return metrics into actionable capital allocation and pricing guidance for debt and equity instruments.",
+      "Forward-looking analysis supporting pricing, structuring, and capital allocation decisions.",
   },
 ];
 
@@ -76,7 +71,7 @@ export function SFISFramework() {
         <div className="sfis-header grid lg:grid-cols-12 gap-8 lg:gap-16 mb-20">
           <div className="lg:col-span-3">
             <span className="font-body text-xs uppercase tracking-widest text-foreground/50">
-              SFIS Framework
+              SFIS PLATFORM
             </span>
           </div>
           <div className="lg:col-span-7">
@@ -84,9 +79,9 @@ export function SFISFramework() {
               Space Finance Intelligence System
             </h2>
             <p className="font-body text-lg text-foreground/60 mt-4 max-w-2xl">
-              SFIS is an institutional intelligence platform that structures
+              SFIS® is an institutional intelligence platform that structures
               space-asset risk for underwriting, pricing, and capital
-              allocation. It operates through three integrated system layers.
+              allocation. It operates through three integrated components.
             </p>
           </div>
         </div>
@@ -113,18 +108,6 @@ export function SFISFramework() {
                   <p className="font-body text-sm text-foreground/60 leading-relaxed">
                     {layer.description}
                   </p>
-                  {layer.outputs && (
-                    <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                      {layer.outputs.map((out, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="font-display text-sm text-muted-foreground">
-                            •
-                          </span>
-                          <span>{out}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
 
                 {/* Progress indicator */}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <style>
+      .text { font-family: Georgia, serif; font-size:36px; font-weight:500; fill:#0b2540; }
+      .stroke { fill:none; stroke:#0b2540; stroke-width:2; }
+    </style>
+  </defs>
+  <path class="stroke" d="M45 55 Q95 10, 145 20" />
+  <path fill="#0b2540" d="M140 18 L145 8 L150 18 L160 22 L150 26 L145 36 L140 26 L130 22 Z" />
+  <text x="20" y="62" class="text">SarynSpace</text>
+</svg>

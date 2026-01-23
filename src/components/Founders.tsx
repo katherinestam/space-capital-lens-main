@@ -67,21 +67,30 @@ export function Founders() {
                   Hauwa Umaru
                 </h3>
                 <p className="font-body text-sm text-muted-foreground uppercase tracking-wider">
-                  FCCA, MBA
+                  FCCA, MSc Finance, London Business School
                 </p>
                 <p className="font-body text-base text-primary/80 dark:text-primary/70 mt-1">
                   Founder & CEO
+                </p>
+                <p className="mt-2">
+                  <a
+                    href="https://www.linkedin.com/in/hauwaumaru/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-sm text-primary/80 hover:underline"
+                  >
+                    View LinkedIn profile
+                  </a>
                 </p>
               </div>
 
               <p className="font-body text-base lg:text-lg text-foreground/80 leading-relaxed">
                 Hauwa Umaru brings deep expertise in investment management,
-                private equity, and infrastructure finance. She is a Master's in
-                Finance candidate at London Business School and a former senior
-                investment professional at Nigeria's Sovereign Investment
-                Authority (NSIA), where she managed a $2.4B multi-asset
-                portfolio spanning private equity, infrastructure, fixed income,
-                and hedge funds.
+                private equity, and infrastructure finance. She holds an MSc
+                Finance from London Business School and is a former senior
+                investment professional at a sovereign investment authority,
+                where she managed a $2.4B multi-asset portfolio spanning private
+                equity, infrastructure, fixed income, and hedge funds.
               </p>
 
               <p className="font-body text-base text-muted-foreground leading-relaxed">
@@ -102,20 +111,13 @@ export function Founders() {
                       London Business School • Frankfurt School
                     </p>
                   </div>
-                  <div>
-                    <p className="font-body text-xs uppercase tracking-wider text-muted-foreground mb-1">
-                      Prior Experience
-                    </p>
-                    <p className="font-body text-sm text-foreground">
-                      NSIA • Dangote Group
-                    </p>
-                  </div>
+
                   <div>
                     <p className="font-body text-xs uppercase tracking-wider text-muted-foreground mb-1">
                       Credentials
                     </p>
                     <p className="font-body text-sm text-foreground">
-                      FCCA • MBA
+                      FCCA • MSc Finance, London Business School
                     </p>
                   </div>
                 </div>

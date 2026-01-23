@@ -8,6 +8,7 @@ const footerLinks = {
     { label: "About", href: "#" },
     { label: "Insights", href: "#insights" },
     { label: "Careers", href: "#" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/sarynspace/" },
   ],
   legal: [
     { label: "Privacy", href: "#" },
@@ -22,34 +23,18 @@ export function Footer() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Logo & tagline */}
           <div className="lg:col-span-4">
-            <svg
-              className="h-8 w-auto text-foreground mb-6"
-              viewBox="0 0 200 50"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M30 35 Q60 5, 90 10"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                fill="none"
+            <div className="mb-6">
+              <img
+                src="/logo.svg"
+                alt="SarynSpace"
+                className="h-8 w-auto block dark:hidden"
               />
-              <path
-                d="M88 8 L90 3 L92 8 L97 10 L92 12 L90 17 L88 12 L83 10 Z"
-                fill="currentColor"
+              <img
+                src="/logo-dark.svg"
+                alt="SarynSpace"
+                className="h-8 w-auto hidden dark:block"
               />
-              <text
-                x="30"
-                y="42"
-                fontFamily="Georgia, serif"
-                fontSize="28"
-                fontWeight="500"
-                fill="currentColor"
-                letterSpacing="3"
-              >
-                SARYN
-              </text>
-            </svg>
+            </div>
             <p className="font-body text-sm text-foreground/50 max-w-xs">
               The underwriting intelligence layer for space infrastructure
               capital.
@@ -122,7 +107,7 @@ export function Footer() {
             © {new Date().getFullYear()} SarynSpace. All rights reserved.
           </p>
           <p className="font-body text-xs text-foreground/40">
-            SFIS is a registered trademark of SarynSpaceT.
+            SFIS® is a registered trademark of SarynSpace.
           </p>
         </div>
       </div>

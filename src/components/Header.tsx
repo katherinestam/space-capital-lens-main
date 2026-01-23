@@ -41,7 +41,7 @@ export function Header() {
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/90 backdrop-blur-sm border-b border-divider"
+          ? "scrolled bg-background/90 backdrop-blur-sm border-b border-divider"
           : "bg-transparent"
       }`}
     >
@@ -49,36 +49,16 @@ export function Header() {
         <div className="flex items-center justify-between h-18">
           {/* Logo */}
           <a href="/" className="header-item flex items-center gap-3">
-            <svg
-              className="h-8 w-auto text-foreground"
-              viewBox="0 0 200 50"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Orbital arc with star */}
-              <path
-                d="M30 35 Q60 5, 90 10"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                fill="none"
-              />
-              <path
-                d="M88 8 L90 3 L92 8 L97 10 L92 12 L90 17 L88 12 L83 10 Z"
-                fill="currentColor"
-              />
-              {/* SARYN text */}
-              <text
-                x="30"
-                y="42"
-                fontFamily="Georgia, serif"
-                fontSize="28"
-                fontWeight="500"
-                fill="currentColor"
-                letterSpacing="3"
-              >
-                SARYN
-              </text>
-            </svg>
+            <img
+              src="/logo.svg"
+              alt="SarynSpace"
+              className="h-8 w-auto logo-light"
+            />
+            <img
+              src="/logo-dark.svg"
+              alt="SarynSpace"
+              className="h-8 w-auto logo-dark"
+            />
           </a>
 
           {/* Navigation */}
@@ -87,7 +67,7 @@ export function Header() {
               <a
                 key={item.label}
                 href={item.href}
-                className="header-item font-body text-sm text-foreground/70 hover:text-foreground transition-colors duration-200 tracking-wide"
+                className="header-item font-body text-sm text-foreground/80 dark:text-foreground hover:text-foreground transition-colors duration-200 tracking-wide"
               >
                 {item.label}
               </a>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -72,17 +72,107 @@
   }
 }
 
+/* Hero image overlay variables — minimal, consistent across themes */
+:root {
+  --hero-overlay-color: 255 255 255; /* white overlay to preserve brightness */
+  --hero-overlay-opacity: 0.02; /* very subtle lift in light mode */
+}
+.dark {
+  --hero-overlay-opacity: 0.03; /* slightly stronger lift in dark mode */
+}
+
 @layer base {
-  * { @apply border-border; }
-  html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground font-body antialiased; }
-  h1, h2, h3, h4, h5, h6 { @apply font-display; }
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
 }
 
 @layer components {
-  .noise-overlay { position: relative; }
+  /* Hero overlay and text-legibility helpers */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform, opacity;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(var(--hero-overlay-color), var(--hero-overlay-opacity)),
+      rgba(var(--hero-overlay-color), calc(var(--hero-overlay-opacity) * 0.2))
+    );
+    pointer-events: none;
+    mix-blend-mode: normal;
+  }
+
+  /* Readability helper: subtle dark text-shadow for legibility without heavy overlays */
+  .hero-text-shadow {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Typography overrides for hero — use Inter for clarity */
+  .hero-heading {
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    font-weight: 500;
+    font-size: clamp(3rem, 6vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-subhead {
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+  /* Force hero text to a strong neutral (black) for maximum legibility */
+  .hero-heading,
+  .hero-subhead {
+    color: rgb(10, 10, 10) !important;
+  }
+  .noise-overlay {
+    position: relative;
+  }
   .noise-overlay::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
@@ -90,19 +180,62 @@
     pointer-events: none;
     mix-blend-mode: overlay;
   }
-  .dark .noise-overlay::before { opacity: 0.03; }
+  .dark .noise-overlay::before {
+    opacity: 0.03;
+  }
 
   .card-institutional {
     @apply bg-card border border-border/50;
     box-shadow: 0 1px 3px 0 hsl(var(--foreground) / 0.02);
   }
-  .dark .card-institutional { box-shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.2); }
+  .dark .card-institutional {
+    box-shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.2);
+  }
 
-  .connector-line { stroke: hsl(var(--border)); stroke-width: 1; fill: none; }
-  .dark .connector-line { stroke: hsl(var(--muted-foreground) / 0.3); }
+  .connector-line {
+    stroke: hsl(var(--border));
+    stroke-width: 1;
+    fill: none;
+  }
+  .dark .connector-line {
+    stroke: hsl(var(--muted-foreground) / 0.3);
+  }
+
+  /* Header / navbar contrast rules */
+  header:not(.scrolled) .header-item {
+    /* When header is transparent (over hero), force dark text for legibility */
+    color: rgb(10, 10, 10) !important;
+  }
+
+  /* When header is scrolled, use theme-aware foreground (light in dark mode) */
+  header.scrolled .header-item {
+    color: hsl(var(--foreground)) !important;
+  }
+
+  /* Logo visibility control: default show the light/dark neutral (dark) logo so it reads over the bright hero */
+  .logo-light {
+    display: block;
+  }
+  .logo-dark {
+    display: none;
+  }
+
+  /* When scrolled in dark mode, switch to the white logo for contrast */
+  .dark header.scrolled .logo-dark {
+    display: block !important;
+  }
+  .dark header.scrolled .logo-light {
+    display: none !important;
+  }
 }
 
 @layer utilities {
-  .py-section { padding-top: 5rem; padding-bottom: 5rem; }
-  .py-section-lg { padding-top: 7rem; padding-bottom: 7rem; }
+  .py-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  .py-section-lg {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
 }
